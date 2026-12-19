@@ -1,0 +1,36 @@
+name: Build K1 Max ANSI RGB
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - brads-2025q3-mods
+    paths:
+      - .github/workflows/k1-max.yml
+      - keyboards/keychron/k1_max/**
+      - keyboards/keychron/common/**
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    container: ghcr.io/qmk/qmk_cli
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Compile Keychron firmware with VIA
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          make -j"$(nproc)" keychron/k1_max/ansi/rgb:keychron
+
+      - name: Upload flashable firmware
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          path: keychron_k1_max_ansi_rgb_keychron.bin
+          if-no-files-found: error
