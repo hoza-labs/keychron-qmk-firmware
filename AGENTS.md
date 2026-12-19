@@ -23,7 +23,8 @@ make keychron/k1_max/ansi/rgb:keychron
 ## GitHub Actions
 
 [Build K1 Max ANSI RGB](.github/workflows/k1-max.yml) runs on pushes to
-`brads-2025q3-mods` that change the workflow, the K1 Max tree, or
+`brads-2025q3-mods` that change the workflow, the
+[QMK Dockerfile](.github/k1-max/Dockerfile), the K1 Max tree, or
 `keyboards/keychron/common/`.
 For changes elsewhere, use **Run workflow** once the workflow is on the
 default branch. Select the branch containing the changes.
@@ -42,10 +43,13 @@ repository root. Keep generated firmware out of version control.
   The exclusion globs leave only `k1-max.yml` eligible for workflow version
   updates, even when upstream adds or renames workflows. Update the globs
   if this fork's workflow is renamed.
-  Keep the config and K1 Max workflow on the fork's default branch for
-  automatic version updates. Dependabot can propose changes to existing
-  action SHA pins. Check QMK's published image and refresh the job image
-  digest manually, since the GitHub Actions updater does not track it.
+  Keep the config, K1 Max workflow, and Dockerfile on the fork's default
+  branch for automatic version updates.
+- Keep the QMK Dockerfile to a single `FROM` with a version tag and digest.
+  The runner builds the image locally and runs the firmware build with the
+  checkout mounted at `/qmk_firmware`. Dependabot's Docker entry proposes
+  updates to the base image. Use **Run workflow** on the Dependabot branch
+  to verify a proposed image update before merging it.
 
 ### Inherited workflows
 

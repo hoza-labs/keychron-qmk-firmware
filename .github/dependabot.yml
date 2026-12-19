@@ -20,3 +20,10 @@ updates:
       - ".github/workflows/k1-max.yml?*"
     schedule:
       interval: "weekly"
+
+  - package-ecosystem: "docker"
+    directory: "/.github/k1-max"
+    labels:
+      - "CI"
+    schedule:
+      interval: "weekly"
