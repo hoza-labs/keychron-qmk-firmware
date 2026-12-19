@@ -22,11 +22,50 @@ make keychron/k1_max/ansi/rgb:keychron
 
 ## GitHub Actions
 
-[Build K1 Max ANSI RGB](.github/workflows/k1-max.yml) runs on pushes that
-change the workflow, the K1 Max tree, or `keyboards/keychron/common/`.
+[Build K1 Max ANSI RGB](.github/workflows/k1-max.yml) runs on pushes to
+`brads-2025q3-mods` that change the workflow, the K1 Max tree, or
+`keyboards/keychron/common/`.
 For changes elsewhere, use **Run workflow** once the workflow is on the
 default branch. Select the branch containing the changes.
 
 Check the run's commit and download `keychron_k1_max_ansi_rgb_keychron.bin`
 from **Artifacts**. This is the same file the local build writes to the
 repository root. Keep generated firmware out of version control.
+
+### Workflow dependencies
+
+- Pin external actions and reusable workflows to full commit SHAs from their
+  source repositories. Add a version comment to each action pin. Pin job and
+  service images by registry digest. Review dependency changes before merging
+  and verify that the firmware build still succeeds.
+- This fork adapts [the upstream Dependabot config](.github/dependabot.yml).
+  The exclusion globs leave only `k1-max.yml` eligible for workflow version
+  updates, even when upstream adds or renames workflows. Update the globs
+  if this fork's workflow is renamed.
+  Keep the config and K1 Max workflow on the fork's default branch for
+  automatic version updates. Dependabot can propose changes to existing
+  action SHA pins. Check QMK's published image and refresh the job image
+  digest manually, since the GitHub Actions updater does not track it.
+
+### Inherited workflows
+
+The inherited workflows are archived in `.github/upstream-workflows/`.
+GitHub discovers workflow definitions in `.github/workflows/`, which should
+contain only `k1-max.yml` in this fork. When syncing upstream, check for new
+or restored workflow files before pushing. Move them to the archive as part
+of the sync.
+
+Before enabling Actions in GitHub, push the archive change to both
+`brads-2025q3-mods` and the default branch (`2025q3`). In the GitHub Code
+tab, select each branch and verify that `.github/workflows/` contains only
+`k1-max.yml`. Apply the same check to any other branch before pushing it
+or using it as a pull request target.
+
+| Inherited files | What disabling them gives up |
+| --- | --- |
+| `api.yml`, `auto_approve.yml`, `auto_tag.yml`, `develop_update.yml`, `feature_branch_update.yml` | QMK's API publishing, automated approvals, tagging, and branch sync. These jobs already check for the upstream QMK repository. |
+| `ci_build_major_branch.yml`, `ci_build_major_branch_keymap.yml` | Mass builds, artifact publishing and cleanup, and Discord reporting. The caller's entry job is upstream-only. The keymap workflow runs when called. |
+| `labeler.yml`, `stale.yml` | Automatic PR labels and stale issue or PR closure. Both request write permissions and lack an upstream-only guard. |
+| `docs.yml`, `format_push.yml`, `regen_push.yml` | Docs builds and push-time formatting and regeneration checks. Deployment or PR creation is upstream-only, but the preceding work can run on the fork. |
+| `lint.yml`, `format.yml`, `regen.yml` | PR checks for keyboard metadata, formatting, and generated files. |
+| `cli.yml`, `unit_test.yml` | QMK CLI and C unit tests. Revisit these checks if the fork starts changing QMK core code. |

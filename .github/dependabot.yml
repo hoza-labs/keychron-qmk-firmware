@@ -2,8 +2,21 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
-    labels: CI
-    reviewers:
-      - "qmk/collaborators"
+    labels:
+      - "CI"
+    # Exclude workflow filenames that differ from k1-max.yml at any character
+    # or have a suffix after it. Update these globs if the workflow is renamed.
+    exclude-paths:
+      - ".github/workflows/[!k]*"
+      - ".github/workflows/k[!1]*"
+      - ".github/workflows/k1[!-]*"
+      - ".github/workflows/k1-[!m]*"
+      - ".github/workflows/k1-m[!a]*"
+      - ".github/workflows/k1-ma[!x]*"
+      - ".github/workflows/k1-max[!.]*"
+      - ".github/workflows/k1-max.[!y]*"
+      - ".github/workflows/k1-max.y[!m]*"
+      - ".github/workflows/k1-max.ym[!l]*"
+      - ".github/workflows/k1-max.yml?*"
     schedule:
-      interval: "daily"
+      interval: "weekly"
