@@ -22,6 +22,12 @@ make keychron/k1_max/ansi/rgb:keychron
 
 ## GitHub Actions
 
+Use `brads-2025q3-mods` as the default branch of this fork. Keep the fork's
+`2025q3` branch as an upstream reference. For initial setup, push
+`brads-2025q3-mods` and set it as the default on GitHub while Actions is
+disabled. Verify in GitHub's Code tab that `.github/workflows/` on the new
+default branch contains only `k1-max.yml`, then enable Actions.
+
 [Build K1 Max ANSI RGB](.github/workflows/k1-max.yml) runs on pushes to
 `brads-2025q3-mods` that change the workflow, the
 [QMK Dockerfile](.github/k1-max/Dockerfile), the K1 Max tree, or
@@ -59,11 +65,9 @@ contain only `k1-max.yml` in this fork. When syncing upstream, check for new
 or restored workflow files before pushing. Move them to the archive as part
 of the sync.
 
-Before enabling Actions in GitHub, push the archive change to both
-`brads-2025q3-mods` and the default branch (`2025q3`). In the GitHub Code
-tab, select each branch and verify that `.github/workflows/` contains only
-`k1-max.yml`. Apply the same check to any other branch before pushing it
-or using it as a pull request target.
+Check every branch before pushing it or using it as a pull request target.
+Avoid pushes and pull requests targeting the fork's `2025q3` branch while
+it still contains the inherited workflows.
 
 | Inherited files | What disabling them gives up |
 | --- | --- |
@@ -73,3 +77,33 @@ or using it as a pull request target.
 | `docs.yml`, `format_push.yml`, `regen_push.yml` | Docs builds and push-time formatting and regeneration checks. Deployment or PR creation is upstream-only, but the preceding work can run on the fork. |
 | `lint.yml`, `format.yml`, `regen.yml` | PR checks for keyboard metadata, formatting, and generated files. |
 | `cli.yml`, `unit_test.yml` | QMK CLI and C unit tests. Revisit these checks if the fork starts changing QMK core code. |
+
+## Upstream updates
+
+Use `origin` for this fork and add an `upstream` remote for Keychron's
+`qmk_firmware` repository when needed. Fetch from `upstream` to update local
+references without changing branches on the fork.
+
+### Updates to Keychron's 2025q3 branch
+
+1. Fetch `upstream` and create a local integration branch from the latest
+   `origin/brads-2025q3-mods`.
+2. Merge `upstream/2025q3` into the integration branch. Resolve conflicts
+   and move any new or restored upstream workflows to
+   `.github/upstream-workflows/`. Check that `.github/workflows/` contains
+   only `k1-max.yml`, even if the merge was clean.
+3. Push the integration branch to the fork and open a pull request into
+   `brads-2025q3-mods`. Run the K1 Max workflow on the integration branch
+   and verify the firmware artifact before merging.
+
+### Moving to a newer Keychron release branch
+
+1. Create a new local fork branch from the chosen upstream release branch.
+   Port the small set of fork changes, including the K1 Max workflow, QMK
+   Dockerfile, Dependabot config, and any keyboard changes.
+2. Archive inherited workflows before pushing, update the workflow's push
+   branch filter to the new branch name, and update this document.
+3. Verify the K1 Max build and firmware artifact with the new release's
+   toolchain before making the new branch the fork's default. Keep the
+   workflow, Dockerfile, and Dependabot config together on the new default
+   branch.
