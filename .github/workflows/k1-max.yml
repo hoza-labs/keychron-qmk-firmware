@@ -34,7 +34,7 @@ jobs:
             --entrypoint /bin/sh \
             k1-max-qmk:local -ec '
               git config --global --add safe.directory /qmk_firmware
-              make -j"$(nproc)" keychron/k1_max/ansi/rgb:keychron
+              qmk compile -kb keychron/k1_max/ansi/rgb -km keychron -e DYNAMIC_MACRO_ENABLE=yes
             '
 
       - name: Upload flashable firmware
