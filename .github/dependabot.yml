@@ -20,6 +20,8 @@ updates:
       - ".github/workflows/k1-max.yml?*"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: "docker"
     directory: "/.github/k1-max"
@@ -27,3 +29,5 @@ updates:
       - "CI"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
