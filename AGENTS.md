@@ -17,7 +17,7 @@ here. Check the impact on other boards before editing shared Keychron code.
 
 ```sh
 git submodule update --init --recursive
-make keychron/k1_max/ansi/rgb:keychron
+qmk compile -kb keychron/k1_max/ansi/rgb -km keychron -e DYNAMIC_MACRO_ENABLE=yes
 ```
 
 ## GitHub Actions
@@ -30,14 +30,16 @@ default branch contains only `k1-max.yml`, then enable Actions.
 
 [Build K1 Max ANSI RGB](.github/workflows/k1-max.yml) runs on pushes to
 `brads-2025q3-mods` that change the workflow, the
-[QMK Dockerfile](.github/k1-max/Dockerfile), the K1 Max tree, or
+[K1 Max build files](.github/k1-max/), the K1 Max tree, or
 `keyboards/keychron/common/`.
 For changes elsewhere, use **Run workflow** once the workflow is on the
 default branch. Select the branch containing the changes.
 
-Check the run's commit and download `keychron_k1_max_ansi_rgb_keychron.bin`
-from **Artifacts**. This is the same file the local build writes to the
-repository root. Keep generated firmware out of version control.
+Check the run's commit and download
+`keychron-k1-max-ansi-rgb-dynamic-macros-enabled.bin` from **Artifacts**.
+Follow the flashing instructions in the run summary. The workflow uses
+QMK's `TARGET` override to write the custom filename in the repository
+root. Keep generated firmware out of version control.
 
 ### Workflow dependencies
 
