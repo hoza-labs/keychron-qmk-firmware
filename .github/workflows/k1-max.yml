@@ -33,7 +33,11 @@ jobs:
             --workdir /qmk_firmware \
             --entrypoint /bin/sh \
             k1-max-qmk:local -ec '
-              git config --global --add safe.directory /qmk_firmware
+              # QMK reads version metadata from the checkout and both ChibiOS submodules.
+              for repo in /qmk_firmware /qmk_firmware/lib/chibios /qmk_firmware/lib/chibios-contrib; do
+                git config --global --add safe.directory "$repo"
+                git -C "$repo" describe --abbrev=6 --dirty --always --tags > /dev/null
+              done
               qmk compile -kb keychron/k1_max/ansi/rgb -km keychron -e DYNAMIC_MACRO_ENABLE=yes
             '
 
