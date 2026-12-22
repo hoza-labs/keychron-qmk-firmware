@@ -18,7 +18,7 @@ jobs:
   firmware:
     runs-on: ubuntu-latest
     env:
-      FIRMWARE_NAME: keychron-k1-max-ansi-rgb-dynamic-macros-enabled.bin
+      FIRMWARE_NAME: keychron-k1-max-ansi-rgb-bradskbd.bin
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -41,8 +41,8 @@ jobs:
                 git config --global --add safe.directory "$repo"
                 git -C "$repo" describe --abbrev=6 --dirty --always --tags > /dev/null
               done
-              qmk compile -kb keychron/k1_max/ansi/rgb -km keychron \
-                -e DYNAMIC_MACRO_ENABLE=yes -e "TARGET=${FIRMWARE_NAME%.bin}"
+              qmk compile -kb keychron/k1_max/ansi/rgb -km bradskbd \
+                -e "TARGET=${FIRMWARE_NAME%.bin}"
             '
 
       - name: Upload flashable firmware
